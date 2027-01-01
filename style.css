@@ -1134,8 +1134,16 @@ section {
 }
 
 @media (max-width: 640px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
     .project-showcase {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .showcase-preview {
@@ -1146,8 +1154,31 @@ section {
         padding: 1.5rem;
     }
 
+    .about-image-wrapper {
+        height: 260px;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 2rem;
+    }
+
+    .stat-item {
+        padding: 1rem 0.4rem;
+    }
+
+    .stat-item h4 {
+        font-size: 1.75rem;
+    }
+
+    .stat-item p {
+        font-size: 0.75rem;
+        line-height: 1.35;
+    }
+
     .hero-name {
-        font-size: 2.5rem;
+        font-size: clamp(2rem, 9vw, 2.5rem);
     }
     
     .hero-title {
@@ -1159,18 +1190,37 @@ section {
     }
     
     .portfolio-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .portfolio-image {
+        height: 220px;
     }
     
     .skills-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .skill-card {
+        padding: 1.5rem;
     }
     
     .testimonials-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
     }
     
     section {
-        padding: var(--spacing-lg) 0;
+        padding: 3.5rem 0;
     }
 }
