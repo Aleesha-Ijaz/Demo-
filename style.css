@@ -431,34 +431,56 @@ section {
 
 .about-image-wrapper {
     position: relative;
-    height: 500px;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.about-image-bg {
     width: 100%;
-    height: 100%;
-    background: var(--gradient-cool);
-    position: relative;
+    max-width: 560px;
+    aspect-ratio: 493 / 304;
+    border-radius: 20px;
+    isolation: isolate;
 }
 
-.about-image-bg::after {
-    content: '';
+.about-image-wrapper::before {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 80%;
-    height: 80%;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    animation: pulse 3s ease-in-out infinite;
+    z-index: -1;
+    inset: 12% 8%;
+    border-radius: 30px;
+    background: linear-gradient(125deg, #05c4ff, #6366f1, #10e8c8);
+    content: '';
+    filter: blur(30px);
+    opacity: 0.6;
+    animation: glowPulse 5s ease-in-out infinite;
 }
 
-@keyframes pulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+.about-illustration {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 493 / 304;
+    border-radius: 18px;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.32);
+    animation: artworkFloat 7s ease-in-out infinite;
+}
+
+@keyframes artworkFloat {
+    0%, 100% {
+        transform: perspective(1000px) rotateY(-3deg) rotateX(1deg) translateY(0);
+    }
+    50% {
+        transform: perspective(1000px) rotateY(-1deg) rotateX(0) translateY(-7px);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.45; transform: scale(0.97); }
+    50% { opacity: 0.8; transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-image-wrapper::before,
+    .about-illustration {
+        animation: none;
+    }
 }
 
 .about-text h3 {
@@ -1097,6 +1119,11 @@ section {
     .about-content {
         grid-template-columns: 1fr;
     }
+
+    .about-image-wrapper {
+        width: min(100%, 480px);
+        margin: 0 auto;
+    }
     
     .contact-content {
         grid-template-columns: 1fr;
@@ -1155,7 +1182,9 @@ section {
     }
 
     .about-image-wrapper {
-        height: 260px;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 493 / 304;
     }
 
     .about-stats {
