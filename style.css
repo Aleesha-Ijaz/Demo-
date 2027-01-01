@@ -514,21 +514,29 @@ section {
 /* ===== Portfolio Section ===== */
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
 }
 
 .portfolio-item {
+    display: block;
     background: var(--bg-secondary);
     border-radius: 20px;
     overflow: hidden;
     transition: var(--transition-base);
     border: 1px solid rgba(255, 255, 255, 0.05);
+    color: inherit;
+    text-decoration: none;
 }
 
 .portfolio-item:hover {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-item:focus-visible {
+    outline: 3px solid var(--primary-light);
+    outline-offset: 4px;
 }
 
 .portfolio-image {
@@ -538,24 +546,55 @@ section {
     overflow: hidden;
 }
 
-.portfolio-image-2 {
-    background: var(--gradient-secondary);
+.portfolio-image-coffee {
+    background: linear-gradient(135deg, #311b14, #9b5e36 58%, #d6a76a);
 }
 
-.portfolio-image-3 {
-    background: var(--gradient-accent);
+.portfolio-image-shop {
+    background: linear-gradient(135deg, #174c54, #168b82 58%, #b7e1c1);
 }
 
-.portfolio-image-4 {
-    background: var(--gradient-warm);
+.portfolio-image-events {
+    background: linear-gradient(135deg, #171923, #594638 58%, #c3a46a);
 }
 
-.portfolio-image-5 {
-    background: var(--gradient-cool);
+.portfolio-image-bakery {
+    background: linear-gradient(135deg, #6d2942, #d77283 58%, #f5c9a5);
 }
 
-.portfolio-image-6 {
-    background: var(--gradient-sunset);
+.portfolio-image-class {
+    background: linear-gradient(135deg, #16213e, #365a9e 58%, #54b8c8);
+}
+
+.project-preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition-base);
+}
+
+.project-preview span {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+}
+
+.project-preview strong {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+}
+
+.portfolio-item:hover .project-preview,
+.portfolio-item:focus-visible .project-preview {
+    transform: scale(1.04);
 }
 
 .portfolio-overlay {
@@ -574,7 +613,8 @@ section {
     transition: var(--transition-base);
 }
 
-.portfolio-item:hover .portfolio-overlay {
+.portfolio-item:hover .portfolio-overlay,
+.portfolio-item:focus-visible .portfolio-overlay {
     opacity: 1;
 }
 
