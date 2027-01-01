@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="script.js">
 </head>
 <body>
     <!-- Navigation -->
@@ -19,7 +18,7 @@
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#portfolio" class="nav-link">My Projects</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -99,92 +98,114 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-label">My Work</span>
-                <h2 class="section-title">Featured Projects</h2>
+                <h2 class="section-title">My Projects</h2>
+            </div>
+            <div class="project-showcase" aria-label="Rotating website previews">
+                <a class="showcase-preview" id="showcase-link" href="../Alisha-Ijaz-Coffee-Shop-Caf-/index.html" aria-label="Open the StarCoffee website">
+                    <iframe id="showcase-frame" src="../Alisha-Ijaz-Coffee-Shop-Caf-/index.html" title="StarCoffee website preview" loading="eager" tabindex="-1" aria-hidden="true"></iframe>
+                </a>
+                <div class="showcase-details">
+                    <span class="portfolio-category" id="showcase-category">Cafe Website</span>
+                    <h3 id="showcase-title">StarCoffee</h3>
+                    <p>Website previews change every 2 seconds. Select a preview to visit that project.</p>
+                    <div class="showcase-controls">
+                        <button class="showcase-control" id="showcase-previous" type="button" aria-label="Show previous project">←</button>
+                        <button class="showcase-control" id="showcase-toggle" type="button" aria-label="Pause preview rotation">Pause</button>
+                        <button class="showcase-control" id="showcase-next" type="button" aria-label="Show next project">→</button>
+                        <a class="showcase-open" id="showcase-open" href="../Alisha-Ijaz-Coffee-Shop-Caf-/index.html">Open project →</a>
+                    </div>
+                </div>
             </div>
             <div class="portfolio-grid">
-                <article class="portfolio-item">
-                    <div class="portfolio-image">
+                <a class="portfolio-item" href="../Alisha-Ijaz-Coffee-Shop-Caf-/index.html" aria-label="Open the StarCoffee website">
+                    <div class="portfolio-image portfolio-image-coffee">
+                        <div class="project-preview">
+                            <span>STARCOFFEE</span>
+                            <strong>PREMIUM COLD COFFEE</strong>
+                        </div>
                         <div class="portfolio-overlay">
-                            <h3>Brand Identity Design</h3>
-                            <p>Complete branding solution for a tech startup</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
+                            <h3>StarCoffee</h3>
+                            <p>A polished café website showcasing coffee creations and products.</p>
+                            <span class="portfolio-link">Open Project →</span>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <span class="portfolio-category">Branding</span>
-                        <h4>Tech Startup Branding</h4>
+                        <span class="portfolio-category">Cafe Website</span>
+                        <h4>StarCoffee</h4>
                     </div>
-                </article>
+                </a>
 
-                <article class="portfolio-item">
-                    <div class="portfolio-image portfolio-image-2">
+                <a class="portfolio-item" href="../E-commerec/index.html" aria-label="Open the Sooqly online shopping website">
+                    <div class="portfolio-image portfolio-image-shop">
+                        <div class="project-preview">
+                            <span>SOOQLY</span>
+                            <strong>GOOD FINDS. BETTER PRICES.</strong>
+                        </div>
                         <div class="portfolio-overlay">
-                            <h3>E-Commerce Platform</h3>
-                            <p>Modern shopping experience with seamless UX</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
+                            <h3>Sooqly</h3>
+                            <p>An online store with product categories, deals, and shopping features.</p>
+                            <span class="portfolio-link">Open Project →</span>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <span class="portfolio-category">Web Design</span>
-                        <h4>Fashion E-Commerce</h4>
+                        <span class="portfolio-category">E-Commerce</span>
+                        <h4>Sooqly Online Store</h4>
                     </div>
-                </article>
+                </a>
 
-                <article class="portfolio-item">
-                    <div class="portfolio-image portfolio-image-3">
+                <a class="portfolio-item" href="../Event-planner/index.html" aria-label="Open the Luxe Events website">
+                    <div class="portfolio-image portfolio-image-events">
+                        <div class="project-preview">
+                            <span>LUXE EVENTS</span>
+                            <strong>MEMORABLE MOMENTS</strong>
+                        </div>
                         <div class="portfolio-overlay">
-                            <h3>Mobile App Design</h3>
-                            <p>Intuitive fitness tracking application</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
+                            <h3>Luxe Events</h3>
+                            <p>An event planning website for weddings, celebrations, and corporate events.</p>
+                            <span class="portfolio-link">Open Project →</span>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <span class="portfolio-category">UI/UX</span>
-                        <h4>Fitness Tracker App</h4>
+                        <span class="portfolio-category">Event Planning</span>
+                        <h4>Luxe Events</h4>
                     </div>
-                </article>
+                </a>
 
-                <article class="portfolio-item">
-                    <div class="portfolio-image portfolio-image-4">
+                <a class="portfolio-item" href="../bakery/index.html" aria-label="Open the Cravings Bakeshop website">
+                    <div class="portfolio-image portfolio-image-bakery">
+                        <div class="project-preview">
+                            <span>CRAVINGS BAKESHOP</span>
+                            <strong>MADE FOR SHARING</strong>
+                        </div>
                         <div class="portfolio-overlay">
-                            <h3>Dashboard Interface</h3>
-                            <p>Analytics platform for data visualization</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
+                            <h3>Cravings Bakeshop</h3>
+                            <p>A bakery storefront featuring cakes, treats, and custom celebration orders.</p>
+                            <span class="portfolio-link">Open Project →</span>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <span class="portfolio-category">Dashboard</span>
-                        <h4>Analytics Platform</h4>
+                        <span class="portfolio-category">Bakery Website</span>
+                        <h4>Cravings Bakeshop</h4>
                     </div>
-                </article>
+                </a>
 
-                <article class="portfolio-item">
-                    <div class="portfolio-image portfolio-image-5">
+                <a class="portfolio-item" href="../class-management/index.html" aria-label="Open the Class Management System">
+                    <div class="portfolio-image portfolio-image-class">
+                        <div class="project-preview">
+                            <span>CMS</span>
+                            <strong>CLASS MANAGEMENT SYSTEM</strong>
+                        </div>
                         <div class="portfolio-overlay">
-                            <h3>Website Redesign</h3>
-                            <p>Modern portfolio for creative agency</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
+                            <h3>Class Management System</h3>
+                            <p>A learning management site with student, teacher, and admin dashboards.</p>
+                            <span class="portfolio-link">Open Project →</span>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <span class="portfolio-category">Web Design</span>
-                        <h4>Agency Portfolio</h4>
+                        <span class="portfolio-category">Education Platform</span>
+                        <h4>Class Management System</h4>
                     </div>
-                </article>
-
-                <article class="portfolio-item">
-                    <div class="portfolio-image portfolio-image-6">
-                        <div class="portfolio-overlay">
-                            <h3>Social Media Campaign</h3>
-                            <p>Visual content for brand awareness</p>
-                            <a href="#" class="portfolio-link">View Project →</a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="portfolio-category">Marketing</span>
-                        <h4>Social Campaign</h4>
-                    </div>
-                </article>
+                </a>
             </div>
         </div>
     </section>
