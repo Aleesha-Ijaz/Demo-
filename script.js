@@ -60,7 +60,7 @@ function highlightNavigation() {
         const sectionHeight = section.offsetHeight;
         const sectionTop = section.offsetTop - 100;
         const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(.nav-link[href="#${sectionId}"]);
+        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
         
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
             navLink?.classList.add('active');
@@ -179,6 +179,83 @@ portfolioItems.forEach(item => {
     });
 });
 
+// ===== Rotating Website Previews =====
+const showcaseFrame = document.getElementById('showcase-frame');
+const showcaseLink = document.getElementById('showcase-link');
+const showcaseOpen = document.getElementById('showcase-open');
+const showcaseTitle = document.getElementById('showcase-title');
+const showcaseCategory = document.getElementById('showcase-category');
+const showcaseToggle = document.getElementById('showcase-toggle');
+const showcaseProjects = [
+    {
+        title: 'StarCoffee',
+        category: 'Cafe Website',
+        path: '../Alisha-Ijaz-Coffee-Shop-Caf-/index.html'
+    },
+    {
+        title: 'Sooqly Online Store',
+        category: 'E-Commerce',
+        path: '../E-commerec/index.html'
+    },
+    {
+        title: 'Luxe Events',
+        category: 'Event Planning',
+        path: '../Event-planner/index.html'
+    },
+    {
+        title: 'Cravings Bakeshop',
+        category: 'Bakery Website',
+        path: '../bakery/index.html'
+    },
+    {
+        title: 'Class Management System',
+        category: 'Education Platform',
+        path: '../class-management/index.html'
+    }
+];
+
+if (showcaseFrame && showcaseLink && showcaseOpen && showcaseTitle && showcaseCategory && showcaseToggle) {
+    let activeProject = 0;
+    let rotationTimer;
+    let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateShowcase() {
+        const project = showcaseProjects[activeProject];
+        showcaseFrame.src = project.path;
+        showcaseFrame.title = `${project.title} website preview`;
+        showcaseLink.href = project.path;
+        showcaseLink.setAttribute('aria-label', `Open the ${project.title} website`);
+        showcaseOpen.href = project.path;
+        showcaseTitle.textContent = project.title;
+        showcaseCategory.textContent = project.category;
+    }
+
+    function moveShowcase(direction) {
+        activeProject = (activeProject + direction + showcaseProjects.length) % showcaseProjects.length;
+        updateShowcase();
+    }
+
+    function startShowcaseRotation() {
+        clearInterval(rotationTimer);
+        if (!isPaused && !document.hidden) {
+            rotationTimer = setInterval(() => moveShowcase(1), 2000);
+        }
+    }
+
+    document.getElementById('showcase-previous').addEventListener('click', () => moveShowcase(-1));
+    document.getElementById('showcase-next').addEventListener('click', () => moveShowcase(1));
+    showcaseToggle.addEventListener('click', () => {
+        isPaused = !isPaused;
+        showcaseToggle.textContent = isPaused ? 'Play' : 'Pause';
+        showcaseToggle.setAttribute('aria-label', `${isPaused ? 'Resume' : 'Pause'} preview rotation`);
+        startShowcaseRotation();
+    });
+    document.addEventListener('visibilitychange', startShowcaseRotation);
+    showcaseToggle.textContent = isPaused ? 'Play' : 'Pause';
+    showcaseToggle.setAttribute('aria-label', `${isPaused ? 'Resume' : 'Pause'} preview rotation`);
+    startShowcaseRotation();
+}
+
 // ===== Form Handling =====
 const contactForm = document.getElementById('contact-form');
 
@@ -213,7 +290,7 @@ function showNotification(message, type) {
     
     // Create notification element
     const notification = document.createElement('div');
-    notification.className = notification notification-${type};
+    notification.className = `notification notification-${type}`;
     notification.textContent = message;
     
     // Add styles
@@ -317,12 +394,12 @@ window.addEventListener('scroll', () => {
     const floatingCards = document.querySelectorAll('.floating-card');
     
     if (heroBackground) {
-        heroBackground.style.transform = translateY(${scrolled * 0.5}px);
+        heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
     }
     
     floatingCards.forEach((card, index) => {
         const speed = 0.3 + (index * 0.1);
-        card.style.transform = translateY(${scrolled * speed}px);
+        card.style.transform = `translateY(${scrolled * speed}px)`;
     });
 });
 
